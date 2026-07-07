@@ -1,5 +1,15 @@
 from matplotlib.colors import LinearSegmentedColormap
-import matplotlib.cm as cm
+import matplotlib
+
+def safe_register_cmap(name, cmap):
+    # register_cmap has been deprecated since version 3.7
+    # this function safely handles this function for different Python version
+    # (For some reason the deprecated function still works up to Python 3.8)
+    try: # for Python < 3.9
+        matplotlib.cm.register_cmap(name=name, cmap=cmap)
+    except AttributeError: # for Python >= 3.9
+        matplotlib.colormaps.register(cmap=cmap, name=name)
+
 _black_blue_data = {'red': [[0.0, 0.0, 0.0],
  [0.003937008372031759, 0.00392156862745098, 0.00392156862745098],
  [0.007874015740126479, 0.00784313725490196, 0.00784313725490196],
@@ -767,7 +777,7 @@ _black_blue_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 1.0, 1.0]]}
 
 cmap_black_blue = LinearSegmentedColormap("black_blue", _black_blue_data)
-cm.register_cmap(name="black_blue", cmap=cmap_black_blue)
+safe_register_cmap(name="black_blue", cmap=cmap_black_blue)
 _black_darkpurple_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.00392156862745098, 0.00392156862745098],
  [0.007843137, 0.00784313725490196, 0.00784313725490196],
@@ -1538,7 +1548,7 @@ _black_darkpurple_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.9607843137254902, 0.9607843137254902]]}
 
 cmap_black_darkpurple = LinearSegmentedColormap("black_darkpurple", _black_darkpurple_data)
-cm.register_cmap(name="black_darkpurple", cmap=cmap_black_darkpurple)
+safe_register_cmap(name="black_darkpurple", cmap=cmap_black_darkpurple)
 _black_darkyellow_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.00392156862745098, 0.00392156862745098],
  [0.007843137, 0.011764705882352941, 0.011764705882352941],
@@ -2309,7 +2319,7 @@ _black_darkyellow_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.0, 0.0]]}
 
 cmap_black_darkyellow = LinearSegmentedColormap("black_darkyellow", _black_darkyellow_data)
-cm.register_cmap(name="black_darkyellow", cmap=cmap_black_darkyellow)
+safe_register_cmap(name="black_darkyellow", cmap=cmap_black_darkyellow)
 _black_green_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.00392156862745098, 0.00392156862745098],
  [0.007843137, 0.00784313725490196, 0.00784313725490196],
@@ -3080,7 +3090,7 @@ _black_green_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.32941176470588235, 0.32941176470588235]]}
 
 cmap_black_green = LinearSegmentedColormap("black_green", _black_green_data)
-cm.register_cmap(name="black_green", cmap=cmap_black_green)
+safe_register_cmap(name="black_green", cmap=cmap_black_green)
 _black_mnfred_data = {'red': [[0.0, 0.0, 0.0],
  [0.003937008372031759, 0.00784313725490196, 0.00784313725490196],
  [0.007874015740126479, 0.011764705882352941, 0.011764705882352941],
@@ -3848,7 +3858,7 @@ _black_mnfred_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.41568627450980394, 0.41568627450980394]]}
 
 cmap_black_mnfred = LinearSegmentedColormap("black_mnfred", _black_mnfred_data)
-cm.register_cmap(name="black_mnfred", cmap=cmap_black_mnfred)
+safe_register_cmap(name="black_mnfred", cmap=cmap_black_mnfred)
 _black_orange_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.00784313725490196, 0.00784313725490196],
  [0.007843137, 0.011764705882352941, 0.011764705882352941],
@@ -4619,7 +4629,7 @@ _black_orange_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.25098039215686274, 0.25098039215686274]]}
 
 cmap_black_orange = LinearSegmentedColormap("black_orange", _black_orange_data)
-cm.register_cmap(name="black_orange", cmap=cmap_black_orange)
+safe_register_cmap(name="black_orange", cmap=cmap_black_orange)
 _blue_white_data = {'red': [[0.0, 0.1450980392156863, 0.1450980392156863],
  [0.003921569, 0.15294117647058825, 0.15294117647058825],
  [0.007843137, 0.1607843137254902, 0.1607843137254902],
@@ -5390,7 +5400,7 @@ _blue_white_data = {'red': [[0.0, 0.1450980392156863, 0.1450980392156863],
  [1.0, 1.0, 1.0]]}
 
 cmap_blue_white = LinearSegmentedColormap("blue_white", _blue_white_data)
-cm.register_cmap(name="blue_white", cmap=cmap_blue_white)
+safe_register_cmap(name="blue_white", cmap=cmap_blue_white)
 _darkpurple_white_data = {'red': [[0.0, 0.3843137254901961, 0.3843137254901961],
  [0.003921569, 0.38823529411764707, 0.38823529411764707],
  [0.007843137, 0.39215686274509803, 0.39215686274509803],
@@ -6161,7 +6171,7 @@ _darkpurple_white_data = {'red': [[0.0, 0.3843137254901961, 0.3843137254901961],
  [1.0, 1.0, 1.0]]}
 
 cmap_darkpurple_white = LinearSegmentedColormap("darkpurple_white", _darkpurple_white_data)
-cm.register_cmap(name="darkpurple_white", cmap=cmap_darkpurple_white)
+safe_register_cmap(name="darkpurple_white", cmap=cmap_darkpurple_white)
 _darkyellow_white_data = {'red': [[0.0, 0.5098039215686274, 0.5098039215686274],
  [0.003921569, 0.5098039215686274, 0.5098039215686274],
  [0.007843137, 0.5137254901960784, 0.5137254901960784],
@@ -6932,7 +6942,7 @@ _darkyellow_white_data = {'red': [[0.0, 0.5098039215686274, 0.5098039215686274],
  [1.0, 1.0, 1.0]]}
 
 cmap_darkyellow_white = LinearSegmentedColormap("darkyellow_white", _darkyellow_white_data)
-cm.register_cmap(name="darkyellow_white", cmap=cmap_darkyellow_white)
+safe_register_cmap(name="darkyellow_white", cmap=cmap_darkyellow_white)
 _green_white_data = {'red': [[0.0, 0.17647058823529413, 0.17647058823529413],
  [0.003921569, 0.1803921568627451, 0.1803921568627451],
  [0.007843137, 0.1843137254901961, 0.1843137254901961],
@@ -7703,7 +7713,7 @@ _green_white_data = {'red': [[0.0, 0.17647058823529413, 0.17647058823529413],
  [1.0, 1.0, 1.0]]}
 
 cmap_green_white = LinearSegmentedColormap("green_white", _green_white_data)
-cm.register_cmap(name="green_white", cmap=cmap_green_white)
+safe_register_cmap(name="green_white", cmap=cmap_green_white)
 _mnfred_white_data = {'red': [[0.0, 0.7019607843137254, 0.7019607843137254],
  [0.003921569, 0.7019607843137254, 0.7019607843137254],
  [0.007843137, 0.7058823529411765, 0.7058823529411765],
@@ -8474,7 +8484,7 @@ _mnfred_white_data = {'red': [[0.0, 0.7019607843137254, 0.7019607843137254],
  [1.0, 1.0, 1.0]]}
 
 cmap_mnfred_white = LinearSegmentedColormap("mnfred_white", _mnfred_white_data)
-cm.register_cmap(name="mnfred_white", cmap=cmap_mnfred_white)
+safe_register_cmap(name="mnfred_white", cmap=cmap_mnfred_white)
 _orange_white_data = {'red': [[0.0, 0.6352941176470588, 0.6352941176470588],
  [0.003921569, 0.6392156862745098, 0.6392156862745098],
  [0.007843137, 0.6392156862745098, 0.6392156862745098],
@@ -9245,7 +9255,7 @@ _orange_white_data = {'red': [[0.0, 0.6352941176470588, 0.6352941176470588],
  [1.0, 1.0, 1.0]]}
 
 cmap_orange_white = LinearSegmentedColormap("orange_white", _orange_white_data)
-cm.register_cmap(name="orange_white", cmap=cmap_orange_white)
+safe_register_cmap(name="orange_white", cmap=cmap_orange_white)
 _quantbwr_data = {'red': [[0.0, 0.26666666666666666, 0.26666666666666666],
  [0.003921569, 0.27058823529411763, 0.27058823529411763],
  [0.007843137, 0.27450980392156865, 0.27450980392156865],
@@ -10016,7 +10026,7 @@ _quantbwr_data = {'red': [[0.0, 0.26666666666666666, 0.26666666666666666],
  [1.0, 0.08235294117647059, 0.08235294117647059]]}
 
 cmap_quantbwr = LinearSegmentedColormap("quantbwr", _quantbwr_data)
-cm.register_cmap(name="quantbwr", cmap=cmap_quantbwr)
+safe_register_cmap(name="quantbwr", cmap=cmap_quantbwr)
 _quantcoolwarm_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.0, 0.0],
  [0.007843137, 0.0, 0.0],
@@ -10787,7 +10797,7 @@ _quantcoolwarm_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 0.0784313725490196, 0.0784313725490196]]}
 
 cmap_quantcoolwarm = LinearSegmentedColormap("quantcoolwarm", _quantcoolwarm_data)
-cm.register_cmap(name="quantcoolwarm", cmap=cmap_quantcoolwarm)
+safe_register_cmap(name="quantcoolwarm", cmap=cmap_quantcoolwarm)
 _quantcyclicjet_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434],
  [0.003921569, 0.33725490196078434, 0.33725490196078434],
  [0.007843137, 0.3333333333333333, 0.3333333333333333],
@@ -11558,7 +11568,7 @@ _quantcyclicjet_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434],
  [1.0, 0.5725490196078431, 0.5725490196078431]]}
 
 cmap_quantcyclicjet = LinearSegmentedColormap("quantcyclicjet", _quantcyclicjet_data)
-cm.register_cmap(name="quantcyclicjet", cmap=cmap_quantcyclicjet)
+safe_register_cmap(name="quantcyclicjet", cmap=cmap_quantcyclicjet)
 _quanthot_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.023529411764705882, 0.023529411764705882],
  [0.007843137, 0.0392156862745098, 0.0392156862745098],
@@ -12329,7 +12339,7 @@ _quanthot_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 1.0, 1.0]]}
 
 cmap_quanthot = LinearSegmentedColormap("quanthot", _quanthot_data)
-cm.register_cmap(name="quanthot", cmap=cmap_quanthot)
+safe_register_cmap(name="quanthot", cmap=cmap_quanthot)
 _quantjet_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434],
  [0.003921569, 0.33725490196078434, 0.33725490196078434],
  [0.007843137, 0.3333333333333333, 0.3333333333333333],
@@ -13100,7 +13110,7 @@ _quantjet_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434],
  [1.0, 0.08235294117647059, 0.08235294117647059]]}
 
 cmap_quantjet = LinearSegmentedColormap("quantjet", _quantjet_data)
-cm.register_cmap(name="quantjet", cmap=cmap_quantjet)
+safe_register_cmap(name="quantjet", cmap=cmap_quantjet)
 _quantjetuniform_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434],
  [0.003921569, 0.33725490196078434, 0.33725490196078434],
  [0.007843137, 0.3333333333333333, 0.3333333333333333],
@@ -13871,7 +13881,7 @@ _quantjetuniform_data = {'red': [[0.0, 0.33725490196078434, 0.33725490196078434]
  [1.0, 0.08235294117647059, 0.08235294117647059]]}
 
 cmap_quantjetuniform = LinearSegmentedColormap("quantjetuniform", _quantjetuniform_data)
-cm.register_cmap(name="quantjetuniform", cmap=cmap_quantjetuniform)
+safe_register_cmap(name="quantjetuniform", cmap=cmap_quantjetuniform)
 _quantparrot_data = {'red': [[0.0, 0.18823529411764706, 0.18823529411764706],
  [0.003921569, 0.19215686274509805, 0.19215686274509805],
  [0.007843137, 0.19215686274509805, 0.19215686274509805],
@@ -14642,7 +14652,7 @@ _quantparrot_data = {'red': [[0.0, 0.18823529411764706, 0.18823529411764706],
  [1.0, 0.043137254901960784, 0.043137254901960784]]}
 
 cmap_quantparrot = LinearSegmentedColormap("quantparrot", _quantparrot_data)
-cm.register_cmap(name="quantparrot", cmap=cmap_quantparrot)
+safe_register_cmap(name="quantparrot", cmap=cmap_quantparrot)
 _quantplasma_data = {'red': [[0.0, 0.0, 0.0],
  [0.003921569, 0.0, 0.0],
  [0.007843137, 0.0, 0.0],
@@ -15413,4 +15423,4 @@ _quantplasma_data = {'red': [[0.0, 0.0, 0.0],
  [1.0, 1.0, 1.0]]}
 
 cmap_quantplasma = LinearSegmentedColormap("quantplasma", _quantplasma_data)
-cm.register_cmap(name="quantplasma", cmap=cmap_quantplasma)
+safe_register_cmap(name="quantplasma", cmap=cmap_quantplasma)
